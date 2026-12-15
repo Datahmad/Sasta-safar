@@ -399,52 +399,56 @@ export default function App() {
           </button>
         </div>
       )}
-      {/* Top Navigation */}
-      <div className="print:hidden shrink-0">
-        <Navbar
-          savedTripsCount={savedTrips.length}
-          onOpenHistory={() => setIsHistoryOpen(true)}
-          onReset={handleReset}
-          currency={currency}
-          setCurrency={setCurrency}
-          hasActiveRoute={routes.length > 0}
-          userCountry={userCountry}
-          onCountryChange={handleCountryDetected}
-          currentUser={currentUser}
-          onLogout={handleLogout}
-        />
-      </div>
-
-      {/* Mobile Floating View Segmented Switcher */}
-      <div className="lg:hidden flex items-center justify-center p-2 bg-white border-b border-zinc-300 z-20 shadow-xs print:hidden shrink-0">
-        <div className="bg-zinc-100 p-1 rounded-lg flex items-center space-x-1 w-full max-w-sm border border-zinc-300">
-          <button
-            onClick={() => setMobileTab('panel')}
-            className={`flex-1 py-1.5 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition ${
-              mobileTab === 'panel'
-                ? 'bg-white text-zinc-950 shadow-xs border border-zinc-300'
-                : 'text-zinc-600 hover:text-zinc-950'
-            }`}
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Trip Planner</span>
-          </button>
-          <button
-            onClick={() => setMobileTab('map')}
-            className={`flex-1 py-1.5 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition ${
-              mobileTab === 'map'
-                ? 'bg-white text-zinc-950 shadow-xs border border-zinc-300'
-                : 'text-zinc-600 hover:text-zinc-950'
-            }`}
-          >
-            <Map className="w-3.5 h-3.5" />
-            <span>Map & Routes</span>
-            {routes.length > 0 && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 ml-1"></span>
-            )}
-          </button>
+      {/* Top Navigation (hidden during active Drive Mode for full-screen navigation) */}
+      {!isDriveMode && (
+        <div className="print:hidden shrink-0">
+          <Navbar
+            savedTripsCount={savedTrips.length}
+            onOpenHistory={() => setIsHistoryOpen(true)}
+            onReset={handleReset}
+            currency={currency}
+            setCurrency={setCurrency}
+            hasActiveRoute={routes.length > 0}
+            userCountry={userCountry}
+            onCountryChange={handleCountryDetected}
+            currentUser={currentUser}
+            onLogout={handleLogout}
+          />
         </div>
-      </div>
+      )}
+
+      {/* Mobile Floating View Segmented Switcher (hidden during active Drive Mode) */}
+      {!isDriveMode && (
+        <div className="lg:hidden flex items-center justify-center p-2 bg-white border-b border-zinc-300 z-20 shadow-xs print:hidden shrink-0">
+          <div className="bg-zinc-100 p-1 rounded-lg flex items-center space-x-1 w-full max-w-sm border border-zinc-300">
+            <button
+              onClick={() => setMobileTab('panel')}
+              className={`flex-1 py-1.5 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition ${
+                mobileTab === 'panel'
+                  ? 'bg-white text-zinc-950 shadow-xs border border-zinc-300'
+                  : 'text-zinc-600 hover:text-zinc-950'
+              }`}
+            >
+              <Sliders className="w-3.5 h-3.5" />
+              <span>Trip Planner</span>
+            </button>
+            <button
+              onClick={() => setMobileTab('map')}
+              className={`flex-1 py-1.5 rounded-md text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition ${
+                mobileTab === 'map'
+                  ? 'bg-white text-zinc-950 shadow-xs border border-zinc-300'
+                  : 'text-zinc-600 hover:text-zinc-950'
+              }`}
+            >
+              <Map className="w-3.5 h-3.5" />
+              <span>Map & Routes</span>
+              {routes.length > 0 && (
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 ml-1"></span>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main App Container */}
       <main className="flex-1 flex flex-col lg:flex-row overflow-hidden relative print:hidden">
@@ -578,8 +582,8 @@ export default function App() {
             <span className="text-zinc-700 font-semibold">100% Free & Open Source</span>
           </div>
 
-          {/* Bottom spacer for clearance */}
-          <div className="h-4 shrink-0"></div>
+          {/* Bottom spacer for clearance above sticky footer */}
+          <div className="h-20 shrink-0"></div>
 
           {/* Sticky Quick-Jump & Report Bar for Laptop & Mobile Screens */}
           <div className="sticky bottom-0 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 p-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-md border-t border-zinc-200 shadow-sm flex items-center justify-between z-30">

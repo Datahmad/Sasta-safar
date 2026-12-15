@@ -35,6 +35,7 @@ import {
   Car,
   Bike,
   Truck,
+  Layers,
 } from 'lucide-react';
 import { reverseGeocode } from '../services/api';
 
@@ -919,7 +920,7 @@ export default function MapView({
 
       {/* Floating Centerize Button (Google Maps Style: appears when user has panned) */}
       {activeDriveMode && userHasPanned && (
-        <div className="absolute bottom-36 sm:bottom-32 left-1/2 -translate-x-1/2 z-40 animate-in fade-in zoom-in-95 duration-200 print:hidden">
+        <div className="absolute bottom-[185px] sm:bottom-44 left-1/2 -translate-x-1/2 z-40 animate-in fade-in zoom-in-95 duration-200 print:hidden">
           <button
             type="button"
             onClick={() => {
@@ -934,19 +935,19 @@ export default function MapView({
         </div>
       )}
 
-      {/* DRIVE MODE: Floating Top-Right Controls (Compass Needle, 3D/2D Toggle, Avatar Switcher) */}
+      {/* DRIVE MODE: Floating Top-Right Controls (Compass Needle & Avatar Switcher) */}
       {activeDriveMode && (
-        <div className="absolute top-20 right-3 sm:right-4 z-30 animate-in fade-in slide-in-from-right-3 duration-300 print:hidden flex flex-col items-center gap-2">
+        <div className="absolute top-[110px] sm:top-20 right-2 sm:right-4 z-30 animate-in fade-in slide-in-from-right-3 duration-300 print:hidden flex flex-col items-center gap-2">
           {/* Compass / Recenter Button (Google Maps Style) */}
           <button
             type="button"
             onClick={() => setRecenterDriveTrigger((c) => c + 1)}
-            className="w-11 h-11 rounded-full bg-white/95 hover:bg-white text-zinc-800 shadow-xl border border-zinc-300 backdrop-blur-md flex flex-col items-center justify-center transition active:scale-90 cursor-pointer group"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-zinc-800 shadow-xl border border-zinc-300 backdrop-blur-md flex flex-col items-center justify-center transition active:scale-90 cursor-pointer group"
             title="Recenter Map on Vehicle"
           >
             {/* Rotating 2-Tone Compass Needle */}
             <div
-              className="relative w-6 h-6 flex items-center justify-center transition-transform duration-300 ease-out"
+              className="relative w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center transition-transform duration-300 ease-out"
               style={{
                 transform: `rotate(${vehicleHeading}deg)`,
               }}
@@ -969,7 +970,7 @@ export default function MapView({
             onClick={() => {
               setAvatarChoice((prev) => (prev === 'arrow' ? 'auto' : 'arrow'));
             }}
-            className="w-11 h-11 rounded-full bg-white/95 hover:bg-white text-zinc-800 shadow-xl border border-zinc-300 backdrop-blur-md flex flex-col items-center justify-center transition active:scale-90 cursor-pointer group"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-zinc-800 shadow-xl border border-zinc-300 backdrop-blur-md flex flex-col items-center justify-center transition active:scale-90 cursor-pointer group"
             title={`Active avatar: ${activeAvatar} (${avatarChoice === 'arrow' ? 'Blue Pointer' : 'Vehicle Model'}). Tap to toggle Blue Pointer.`}
           >
             {activeAvatar === 'bike' ? (
@@ -991,14 +992,14 @@ export default function MapView({
       )}
 
       {/* Floating Directions & Start Ride Navigation Bar (Top Left) - Normal Mode */}
-      {!activeDriveMode && selectedRoute && (
-        <div className="absolute top-3 left-3 z-20 print:hidden flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-200">
+      {!activeDriveMode && selectedRoute && !pinMode && (
+        <div className="absolute top-2.5 left-2 sm:top-3 sm:left-3 z-20 print:hidden flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="bg-white/95 border border-zinc-300 backdrop-blur-md rounded-xl p-1 sm:p-1.5 shadow-md flex items-center gap-1">
             {/* Start In-App Ride (Live GPS & Live Petrol Usage) */}
             <button
               type="button"
               onClick={() => startDriveMode(false)}
-              className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer"
+              className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer"
               title="Start live GPS driving navigation with real-time petrol usage"
             >
               <Navigation className="w-3.5 h-3.5 fill-white text-white shrink-0 animate-pulse" />
@@ -1009,7 +1010,7 @@ export default function MapView({
             <button
               type="button"
               onClick={() => startDriveMode(true)}
-              className="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-zinc-900 hover:bg-zinc-800 text-white shadow-2xs flex items-center gap-1 transition active:scale-95 cursor-pointer"
+              className="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-zinc-900 hover:bg-zinc-800 text-white shadow-2xs flex items-center gap-1 transition active:scale-95 cursor-pointer"
               title="Test drive simulation along the route"
             >
               <Play className="w-3 h-3 text-amber-400 fill-amber-400 shrink-0" />
@@ -1023,7 +1024,7 @@ export default function MapView({
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 flex items-center gap-1 transition"
+                className="hidden sm:flex px-2 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 items-center gap-1 transition"
                 title="Open turn-by-turn driving GPS navigation in Google Maps"
               >
                 <span>GMaps</span>
@@ -1035,8 +1036,9 @@ export default function MapView({
       )}
 
       {/* Map Controls: Style Switcher & Recenter Pinpoints (Top Right) */}
-      <div className="absolute top-3 right-2 sm:right-3 z-20 flex flex-col items-end gap-1.5 print:hidden">
-        <div className="bg-white/95 border border-zinc-300 backdrop-blur-md rounded-xl p-1 shadow-md flex items-center space-x-1 text-xs">
+      <div className="absolute top-2.5 right-2 sm:top-3 sm:right-3 z-20 flex flex-col items-end gap-1.5 print:hidden">
+        {/* Desktop: 3-button switcher */}
+        <div className="hidden sm:flex bg-white/95 border border-zinc-300 backdrop-blur-md rounded-xl p-1 shadow-md items-center space-x-1 text-xs">
           <span className="text-xs text-zinc-500 font-semibold px-1.5 hidden md:inline uppercase">Map</span>
           {Object.entries(mapStyles).map(([key, style]) => (
             <button
@@ -1053,12 +1055,27 @@ export default function MapView({
           ))}
         </div>
 
-        {/* 1-Tap Fit View / Recenter Pinpoints button */}
+        {/* Mobile: 1-Tap Compact Style Cycle Pill */}
+        <button
+          type="button"
+          onClick={() => {
+            const keys = Object.keys(mapStyles);
+            const nextIdx = (keys.indexOf(activeStyleKey) + 1) % keys.length;
+            setActiveStyleKey(keys[nextIdx]);
+          }}
+          className="sm:hidden bg-white/95 border border-zinc-300 backdrop-blur-md rounded-xl px-2.5 py-1.5 shadow-md flex items-center gap-1.5 text-xs font-semibold text-zinc-800 transition active:scale-95 cursor-pointer"
+          title={`Active style: ${activeTile.name}. Tap to cycle map layers.`}
+        >
+          <Layers className="w-3.5 h-3.5 text-zinc-600" />
+          <span className="text-[11px] font-bold">{activeTile.name}</span>
+        </button>
+
+        {/* 1-Tap Fit View / Recenter Pinpoints button (Desktop only; on mobile, Fit View is in the bottom card) */}
         {(origin || destination || (routes && routes.length > 0)) && (
           <button
             type="button"
             onClick={() => setReCenterTrigger((c) => c + 1)}
-            className="bg-white/95 border border-zinc-300 hover:border-zinc-400 text-zinc-800 hover:text-zinc-950 backdrop-blur-md rounded-xl px-3 py-1.5 shadow-md flex items-center gap-1.5 text-xs font-semibold transition active:scale-95 cursor-pointer"
+            className="hidden sm:flex bg-white/95 border border-zinc-300 hover:border-zinc-400 text-zinc-800 hover:text-zinc-950 backdrop-blur-md rounded-xl px-3 py-1.5 shadow-md items-center gap-1.5 text-xs font-semibold transition active:scale-95 cursor-pointer"
             title="Recenter and fit pinpoints & route on screen"
           >
             <Crosshair className="w-4 h-4 text-zinc-700" />
@@ -1069,12 +1086,14 @@ export default function MapView({
 
       {/* Pin Mode Hint Bar */}
       {pinMode && (
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-zinc-900 text-white border border-zinc-800 shadow-xl rounded-full px-4 py-2 flex items-center space-x-2 text-xs sm:text-sm font-semibold backdrop-blur-md print:hidden">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span>Click on map to place {pinMode === 'origin' ? 'Origin (A)' : 'Destination (B)'}</span>
+        <div className="absolute top-2.5 left-2 right-2 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:max-w-md z-30 bg-zinc-900/95 text-white border border-zinc-800 shadow-xl rounded-xl sm:rounded-full px-3.5 py-2 flex items-center justify-between space-x-2 text-xs sm:text-sm font-semibold backdrop-blur-md print:hidden animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="flex items-center space-x-2 min-w-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span className="truncate">Click on map to place {pinMode === 'origin' ? 'Origin (A)' : 'Destination (B)'}</span>
+          </div>
           <button
             onClick={() => setPinMode(null)}
-            className="ml-2 text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-zinc-800 text-xs cursor-pointer"
+            className="ml-2 text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-zinc-800 text-xs cursor-pointer shrink-0"
           >
             ✕
           </button>
@@ -1232,6 +1251,7 @@ export default function MapView({
           center={defaultCenter}
           zoom={defaultZoom}
           scrollWheelZoom={true}
+          zoomControl={false}
           className="w-full h-full"
         >
           {/* Fast Cached OpenStreetMap Tiles */}
